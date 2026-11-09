@@ -11,6 +11,8 @@ set(LIB_DIR ${ZEPHYR_BASE}/../modules/lib/nxp_touch)
 set(SDK_DIR ${ZEPHYR_BASE}/../modules/hal/nxp/mcux/mcux-sdk-ng)
 set(SDK_DRV_DIR ${ZEPHYR_BASE}/../modules/hal/nxp/mcux/mcux-sdk-ng/drivers)
 
+set(TSI_VERSION 5)
+
 # target_include_directories(app PRIVATE src/)
 target_include_directories(app PRIVATE src/boards)
 
@@ -27,6 +29,10 @@ elseif((CONFIG_BOARD STREQUAL frdm_ke17z))
 elseif((CONFIG_BOARD STREQUAL frdm_ke17z512))
     set(BOARD_DIR  ${CMAKE_CURRENT_SOURCE_DIR}/src/boards/frdm_ke17z512)
 
+elseif((CONFIG_BOARD STREQUAL frdm_mcxa577))
+    set(BOARD_DIR  ${CMAKE_CURRENT_SOURCE_DIR}/src/boards/frdm_mcxa577)
+    set(TSI_VERSION 6)
+
 else()
     message(FATAL_ERROR "Board is not supported by nxp_touch library module!")
 endif()
@@ -36,7 +42,7 @@ endif()
 #     src/main.h
 # )
 
-#Board specific config files
+# Board specific config files
 target_include_directories(app PRIVATE ${BOARD_DIR})
 
 target_sources(app PRIVATE
@@ -93,25 +99,36 @@ ${LIB_DIR}/source/safety/nt_safety.c
 
 ${LIB_DIR}/source/drivers/tsi/nt_drv_tsi_common.c
 ${LIB_DIR}/source/drivers/tsi/nt_drv_tsi_driver.c
-${LIB_DIR}/source/drivers/tsi/nt_drv_tsi_v5_driver_specific.c
-${LIB_DIR}/source/drivers/tsi/nt_drv_tsi_v5_driver_specific.h
 
 ${SDK_DRV_DIR}/crc/fsl_crc.c
-${SDK_DRV_DIR}/ftm/fsl_ftm.c
 ${SDK_DRV_DIR}/gpio/fsl_gpio.c
-${SDK_DRV_DIR}/lpit/fsl_lpit.c
-${SDK_DRV_DIR}/lpit/fsl_lpit.c
-${SDK_DRV_DIR}/tsi/tsi_v5/fsl_tsi_v5.c
-
 )
 
+# TSI version specific sources, selected by TSI_VERSION
+target_sources(app PRIVATE
+    ${LIB_DIR}/source/drivers/tsi/nt_drv_tsi_v${TSI_VERSION}_driver_specific.c
+    ${LIB_DIR}/source/drivers/tsi/nt_drv_tsi_v${TSI_VERSION}_driver_specific.h
+    ${SDK_DRV_DIR}/tsi/tsi_v${TSI_VERSION}/fsl_tsi_v${TSI_VERSION}.c
+)
+
+if(TSI_VERSION EQUAL 5)
+    target_sources(app PRIVATE
+        ${SDK_DRV_DIR}/ftm/fsl_ftm.c
+        ${SDK_DRV_DIR}/lpit/fsl_lpit.c
+    )
+    include_directories(app PRIVATE ${SDK_DIR}/drivers/ftm)
+endif()
+
 #------------------- ADD HAL SDK drivers -------------------------------------------------
-include_directories(app PRIVATE ${SDK_DIR}/drivers/tsi/tsi_v5)
-include_directories(app PRIVATE ${SDK_DIR}/drivers/ftm)
+include_directories(app PRIVATE ${SDK_DIR}/drivers/tsi/tsi_v${TSI_VERSION})
 include_directories(app PRIVATE ${SDK_DIR}/drivers/crc)
 include_directories(app PRIVATE ${SDK_DIR}/drivers/gpio)
-#include_directories(app PRIVATE ${SDK_DIR}/devices/MKE15Z7)
-#include_directories(app PRIVATE ${SDK_DIR}/devices/MKE17Z7)
+
+include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/MCXA577)
+include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/MCXA577/drivers)
+include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/periph4)
+# include_directories(app PRIVATE ${SDK_DIR}/devices/MKE15Z7)
+# include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE17Z7)
 
 #------------------- ADD application Source files -----------------------------------------
 include_directories(app PRIVATE src)

@@ -8,4 +8,5 @@ tests:
       - frdm_ke15z
       - frdm_ke17z
       - frdm_ke17z512
+      - frdm_mcxa577
       
