@@ -47,11 +47,17 @@ target_include_directories(app PRIVATE ${BOARD_DIR})
 
 target_sources(app PRIVATE
     ${BOARD_DIR}/main.c
-    ${BOARD_DIR}/main.h
     ${BOARD_DIR}/board.h
     ${BOARD_DIR}/nt_setup.h
     ${BOARD_DIR}/nt_setup.c
 )
+
+# Not all board variants ship a main.h (e.g. frdm_mcxa577 does not), so only
+# add it to the source list when the file actually exists for this board.
+if(EXISTS ${BOARD_DIR}/main.h)
+    target_sources(app PRIVATE ${BOARD_DIR}/main.h)
+endif()
+
 
 target_include_directories(app PRIVATE
     ${LIB_DIR}/source/controls
@@ -124,11 +130,36 @@ include_directories(app PRIVATE ${SDK_DIR}/drivers/tsi/tsi_v${TSI_VERSION})
 include_directories(app PRIVATE ${SDK_DIR}/drivers/crc)
 include_directories(app PRIVATE ${SDK_DIR}/drivers/gpio)
 
-include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/MCXA577)
-include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/MCXA577/drivers)
-include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/periph4)
-# include_directories(app PRIVATE ${SDK_DIR}/devices/MKE15Z7)
-# include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE17Z7)
+# Device-specific include directories must match the selected board/CPU.
+# Adding the wrong device tree (e.g. MCXA577) unconditionally causes the
+# compiler to resolve fsl_device_registers.h / peripheral headers against
+# the wrong SoC, leading to "No valid CPU defined!" and missing symbol errors.
+if((CONFIG_BOARD STREQUAL frdm_ke15z))
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE15Z7)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE15Z7/drivers)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/periph6)
+
+elseif((CONFIG_BOARD STREQUAL frdm_ke16z))
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE16Z4)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE16Z4/drivers)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/periph3)
+
+elseif((CONFIG_BOARD STREQUAL frdm_ke17z))
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE17Z7)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE17Z7/drivers)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/periph7)
+
+elseif((CONFIG_BOARD STREQUAL frdm_ke17z512))
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE17Z9)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/MKE17Z9/drivers)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/Kinetis/KE/periph9)
+
+elseif((CONFIG_BOARD STREQUAL frdm_mcxa577))
+    include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/MCXA577)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/MCXA577/drivers)
+    include_directories(app PRIVATE ${SDK_DIR}/devices/MCX/MCXA/periph4)
+endif()
+
 
 #------------------- ADD application Source files -----------------------------------------
 include_directories(app PRIVATE src)
