@@ -163,7 +163,7 @@ int main(void)
     k_timer_init(&my_timer, nt_trigger_handler, NULL);
 
     // Set NXP touch trigger period according to the HW scan time needed
-    k_timer_start(&my_timer, K_MSEC(50), K_MSEC(50));
+    k_timer_start(&my_timer, K_MSEC(60), K_MSEC(60));
 
 #if DT_NODE_EXISTS(DT_NODELABEL(tsi0))
 
