@@ -16,19 +16,19 @@ int16_t actMat[NT_XTALK_NSENSORS * NT_XTALK_NSENSORS] = { 0 };
 
 // Viable settings, just a bit too strict (light touch isn't registered, only firm ones are)
 const struct nt_keydetector_mbw nt_keydetector_mbw_El_1 = {
-    .signal_filter.coef1        = 1,
+    .signal_filter.coef1        = 0,
     .base_avrg.n2_order         = 12,
     .non_activity_avrg.n2_order = 15,
     .entry_event_cnt            = 1,
     .deadband_cnt               = 1,
-    .signal_to_noise_ratio      = 3,
-    .min_noise_limit            = 16,
-    .baseline_track_window      = 8000,
-    .baseline_track_window_touch= 2000,
-    .touch_limit                = 2, 
+    .signal_to_noise_ratio      = 4,
+    .min_noise_limit            = 28,
+    .baseline_track_window      = 2000,
+    .baseline_track_window_touch= 8000,
+    .touch_limit                = 1,
     .tau_smooth_signal          = 20,
     .tau_smooth_baseline        = 500,
-    .debounce_length            = 1,
+    .debounce_length            = 0,
 };
 
 const struct nt_electrode El_0 = {
@@ -49,26 +49,25 @@ const struct nt_electrode El_0 = {
 const tsi_config_t tsi_hw_config = {
     .configSelfCap.commonConfig.ssc_mode      = kTSI_ssc_prbs_method,
     .configSelfCap.commonConfig.mode          = kTSI_SensingModeSlection_Self,
-    .configSelfCap.commonConfig.dvolt         = kTSI_DvoltOption_0,
+    .configSelfCap.commonConfig.dvolt         = kTSI_DvoltOption_3,
     .configSelfCap.commonConfig.cutoff        = kTSI_SincCutoffDiv_1,
     .configSelfCap.commonConfig.order         = kTSI_SincFilterOrder_2,
-    .configSelfCap.commonConfig.decimation    = kTSI_SincDecimationValue_6,
+    .configSelfCap.commonConfig.decimation    = kTSI_SincDecimationValue_4,
     .configSelfCap.commonConfig.chargeNum     = kTSI_SscChargeNumValue_4,
     .configSelfCap.commonConfig.prbsOutsel    = kTSI_SscPrbsOutsel_2,
     .configSelfCap.commonConfig.noChargeNum   = kTSI_SscNoChargeNumValue_2,
     .configSelfCap.commonConfig.ssc_prescaler = kTSI_ssc_div_by_2,
 
-    .configSelfCap.enableSensitivity          = false,
+    .configSelfCap.enableSensitivity          = true,
     .configSelfCap.shieldChannelMask.channel_31_0  = 0U,
     .configSelfCap.shieldChannelMask.channel_63_32 = 0U,
     .configSelfCap.shieldChannelMask.channel_69_64 = 0U,
-    .configSelfCap.xdn                        = kTSI_SensitivityXdnOption_3,
+    .configSelfCap.xdn                        = kTSI_SensitivityXdnOption_1,
     .configSelfCap.inputCurrent               = kTSI_CurrentMultipleInputValue_0,
     .configSelfCap.chargeCurrent              = kTSI_CurrentMultipleChargeValue_0,
 
     .thresl                                   = 0,
     .thresh                                   = 65535,
-    .newCalc                                  = true,
 };
     
 const struct nt_system_xtalk_params my_xtalk_params= {
@@ -105,7 +104,7 @@ const struct nt_module nt_tsi_module_1                       = {
 const struct nt_control *const System_0_controls[] = {&Keypad_1, NULL};
 const struct nt_module *const System_0_modules[]   = {&nt_tsi_module_1, NULL};
 const struct nt_system System_0                    = {
-    .time_period            = 300,
+    .time_period            = 100,
     .init_time              = 400,
     .controls               = &System_0_controls[0],
     .modules                = &System_0_modules[0],

@@ -59,8 +59,6 @@ static const struct gpio_dt_spec led2 = GPIO_DT_SPEC_GET(LED2_NODE, gpios);
 // NXP touch static pool
 uint8_t nt_memory_pool[5000] __attribute__((aligned(4))); /* GCC compiler */
 
-uint32_t brightness_global, hue_angle_global;
-uint8_t duty_cycle_red, duty_cycle_green, duty_cycle_blue;
 tsi_status_t recalib_status;
 
 /*******************************************************************************
@@ -149,7 +147,6 @@ int main(void)
     nt_enable();
 
     /* Keypad electrodes*/
-    nt_control_keypad_set_autorepeat_rate(&Keypad_1, 100, 1000);
     nt_control_keypad_register_callback(&Keypad_1, &keypad_callback);
 
     /* System TSI overflow warning callback */
@@ -163,7 +160,7 @@ int main(void)
     k_timer_init(&my_timer, nt_trigger_handler, NULL);
 
     // Set NXP touch trigger period according to the HW scan time needed
-    k_timer_start(&my_timer, K_MSEC(60), K_MSEC(60));
+    k_timer_start(&my_timer, K_MSEC(nt_kernel_data.rom->time_period), K_MSEC(nt_kernel_data.rom->time_period));
 
 #if DT_NODE_EXISTS(DT_NODELABEL(tsi0))
 
@@ -324,7 +321,7 @@ void system_callback(uint32_t event, union nt_system_event_context *context)
 }
 
 void TSI0_IRQHandler(void)
-{
+{ 
     if ((bool)(TSI_GetStatusFlags(TSI0) & (uint32_t)kTSI_EndOfScanFlag))
     {
         TSI_DRV_IRQHandler(0);
