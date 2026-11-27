@@ -14,6 +14,7 @@
 #include "nt_setup.h"
 #include "fsl_tsi_v6.h"
 #include "fsl_clock.h"
+#include "fsl_port.h"
 
 #ifdef CONFIG_LOG
 #define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL
@@ -106,6 +107,22 @@ int main(void)
 {
     int32_t result;
     bool one_key_only = false; /* one key only valid is off */
+
+    CLOCK_EnableClock(kCLOCK_GatePORT5);
+    const port_pin_config_t tsi_pin_config = {
+                                              .pullSelect = kPORT_PullDisable,
+                                              .pullValueSelect     = kPORT_LowPullResistor,
+                                              .slewRate            = kPORT_FastSlewRate,
+                                              .passiveFilterEnable = kPORT_PassiveFilterDisable,
+                                              .openDrainEnable     = kPORT_OpenDrainDisable,
+                                              .driveStrength       = kPORT_LowDriveStrength,
+                                              .driveStrength1      = kPORT_NormalDriveStrength,
+                                              .mux                 = kPORT_MuxAlt7, // !!!!!!
+                                              .inputBuffer         = kPORT_InputBufferEnable,
+                                              .invertInput         = kPORT_InputNormal,
+                                              .lockRegister        = kPORT_UnlockRegister
+                                              };
+    PORT_SetPinConfig(PORT5, 3U, &tsi_pin_config);
 
     printk("Touch sensing Demo\r\n");
 
