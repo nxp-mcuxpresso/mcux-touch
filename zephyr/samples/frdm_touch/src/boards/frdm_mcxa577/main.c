@@ -108,6 +108,7 @@ int main(void)
     int32_t result;
     bool one_key_only = false; /* one key only valid is off */
 
+    /* Configure pin TOUCH PAD as TSI0_CH0 */
     CLOCK_EnableClock(kCLOCK_GatePORT5);
     const port_pin_config_t tsi_pin_config = {
                                               .pullSelect = kPORT_PullDisable,
@@ -117,7 +118,7 @@ int main(void)
                                               .openDrainEnable     = kPORT_OpenDrainDisable,
                                               .driveStrength       = kPORT_LowDriveStrength,
                                               .driveStrength1      = kPORT_NormalDriveStrength,
-                                              .mux                 = kPORT_MuxAlt7, // !!!!!!
+                                              .mux                 = kPORT_MuxAlt7,
                                               .inputBuffer         = kPORT_InputBufferEnable,
                                               .invertInput         = kPORT_InputNormal,
                                               .lockRegister        = kPORT_UnlockRegister
