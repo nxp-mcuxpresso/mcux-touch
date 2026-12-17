@@ -2,7 +2,7 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-11-10T02:39:51Z",
+    "created": "2026-12-17T07:54:59Z",
     "creators": [
       "Organization: NXP"
     ],
@@ -29,30 +29,6 @@
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
-      "filesAnalyzed": false
-    },
-    {
-      "SPDXID": "SPDXRef-package-f66936db-1aed-42e0-9bc3-cd3b23e2f835",
-      "name": "dash7-ap-open-source-stack",
-      "versionInfo": "spec_v1.0",
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "homepage": "http://mosaic-lopow.github.io/dash7-ap-open-source-stack/",
-      "downloadLocation": "NOASSERTION",
-      "originator": "Organization: mosaic-lopow",
-      "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "06cafe1e-3b2d-4b1f-a577-c75040a26265",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        },
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:github/mosaic-lopow/dash7-ap-open-source-stack@spec_v1.0",
-          "referenceType": "purl"
-        }
-      ],
       "filesAnalyzed": false
     },
     {
@@ -105,29 +81,6 @@
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-815098b3-b2b8-4e77-9543-c94df40ed0e6",
-      "name": "nxp-mcuxpresso/mcux-sdk",
-      "versionInfo": "MCUX_2.9.0",
-      "licenseConcluded": "BSD-3-Clause",
-      "licenseDeclared": "BSD-3-Clause",
-      "downloadLocation": "NOASSERTION",
-      "originator": "Organization: nxp-mcuxpresso",
-      "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "4b1c389a-d224-4ae9-bf79-5d9603f66579",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        },
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:github/nxp-mcuxpresso/mcux-sdk@MCUX_2.9.0",
-          "referenceType": "purl"
-        }
-      ],
-      "filesAnalyzed": false
-    },
-    {
       "SPDXID": "SPDXRef-package-a1c5dff3-adc1-40c4-8b39-83c9be7c873e",
       "name": "simple-jsonrpc-js",
       "versionInfo": "1.0.0",
@@ -154,17 +107,7 @@
     {
       "spdxElementId": "SPDXRef-package-93e7e37a-8773-4272-9ac8-ed065b24d483",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-815098b3-b2b8-4e77-9543-c94df40ed0e6"
-    },
-    {
-      "spdxElementId": "SPDXRef-package-93e7e37a-8773-4272-9ac8-ed065b24d483",
-      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-package-a1c5dff3-adc1-40c4-8b39-83c9be7c873e"
-    },
-    {
-      "spdxElementId": "SPDXRef-package-93e7e37a-8773-4272-9ac8-ed065b24d483",
-      "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-f66936db-1aed-42e0-9bc3-cd3b23e2f835"
     }
   ]
 }
